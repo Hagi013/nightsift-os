@@ -18,4 +18,4 @@
 
 ## ステータス
 
-構想フェーズ。MVP(OverlayFS + seccomp + intent logデーモン + 朝のdiff TUI)の設計中。
+MVP実装中。現在のマイルストーンと進捗は [docs/ROADMAP.md](docs/ROADMAP.md) の「▶ NOW」を参照。

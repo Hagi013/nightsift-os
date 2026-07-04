@@ -151,10 +151,11 @@ compaction=**LLMによる意味的圧縮**で下層へ。詳細は失われる�
 ## 10. 未決事項
 
 - [x] **nightsiftOS** に決定 (night + sift: 夜間の投機実行をverifierと朝のdiffでふるいにかける)。commit境界サブシステムの呼称として "airlock" を語彙に残す
-- [ ] intent logのスキーマ設計(冪等キー、補償アクションの表現)
-- [ ] verifierのインターフェース(署名権の実装方式)
+- [x] 実装言語: **Rust** に決定 ([ADR-0001](adr/0001-language-rust.md))
+- [x] MVPプロセスアーキテクチャ: M1〜M5はデーモンレス(CLI自身がオーケストレータ)、`nsiftd` はM6で導入 ([ADR-0002](adr/0002-daemonless-until-m6.md))。root不使用、unprivileged usernsで強制を実現 ([ADR-0003](adr/0003-userns-no-root.md))。ロードマップは [ROADMAP.md](ROADMAP.md)
+- [ ] intent logのスキーマ設計(冪等キー、補償アクションの表現) — M3冒頭で設計。拘束する先行決定: 冪等キーは記録時に `ulid(session_id)+seq` で決定的発行 / intentはappend-only JSONLが一次データ・実行結果は別ジャーナル(Restate構図) / 副作用クラス(reversible|compensable|irreversible)は必須フィールド・補償可能はforward+compensationペア / verifier署名エンベロープのフィールドを予約
+- [ ] verifierのインターフェース(署名権の実装方式) — M5で実装。方針: 別バイナリ+専有ed25519鍵、commitは「人間approve AND verifier署名」、署名検証済み型を経ないとexecutorに渡せない型設計
 - [ ] 対話的タスク(commit境界を跨ぐread)の扱いの具体設計
-- [ ] 実装言語(Go/Rustが有力候補)
 
 ## 参照した既存技術・先行研究
 

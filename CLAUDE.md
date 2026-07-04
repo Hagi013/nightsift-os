@@ -26,6 +26,15 @@
 3. intent logデーモン(意図の蓄積→commit時の冪等実行)
 4. 朝のdiff TUI(night logのapprove/reject)
 
+## 開発の進め方
+
+- **作業開始時は `docs/ROADMAP.md` 冒頭の「▶ NOW」を確認する。** マイルストーン完了時にNOW行と
+  チェックボックスを更新する。ROADMAPが「今何をやっているか」の単一情報源
+- マイルストーン着手時に `docs/milestones/M<n>/requirements.md` + `design.md` を書いてから実装する
+- アーキテクチャ上の決定は `docs/adr/` に短いADRとして記録する
+- テストはTDD。nsift-coreの単体はmacOSで走る。Linux固有の結合/E2Eは実バイナリを
+  子プロセス起動する形で書き(usernsの制約)、`just vm-test`(Lima VM)とCIで検証する
+
 ## 開発上の注意
 
 - パフォーマンス最適化よりも「bypass不能な強制」の正しさを優先する
