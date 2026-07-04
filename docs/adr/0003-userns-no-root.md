@@ -19,8 +19,6 @@ mountはrustixによるsyscall直叩き(unshare(1)委譲・fuse-overlayfsは不�
   成長時に必ず書き直しになる
 
 ## 影響
-- Ubuntu 24.04では `kernel.apparmor_restrict_unprivileged_userns=0` が必要
-  (Lima provisionとCI冒頭stepで明示設定)
-- `unshare(CLONE_NEWUSER)` はマルチスレッドプロセスでEINVAL
-  → 結合テストは常に実バイナリを子プロセス起動(結合がE2Eを兼ねる)
+- Ubuntu 24.04では `kernel.apparmor_restrict_unprivileged_userns=0` が必要 (Lima provisionとCI冒頭stepで明示設定)
+- `unshare(CLONE_NEWUSER)` はマルチスレッドプロセスでEINVAL → 結合テストは常に実バイナリを子プロセス起動(結合がE2Eを兼ねる)
 - 環境前提は `nsift __selfcheck` で常時検証する

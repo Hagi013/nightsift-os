@@ -1,0 +1,13 @@
+[package]
+name = "nsift-core"
+version.workspace = true
+edition.workspace = true
+description = "nightsiftOS 純粋ドメイン層(I/O・Linux依存なし)"
+
+[dependencies]
+serde = { workspace = true }
+thiserror = { workspace = true }
+ulid = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
